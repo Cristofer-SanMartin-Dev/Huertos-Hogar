@@ -99,7 +99,7 @@ Requiere una instancia de PostgreSQL accesible, con la base `huertohogar_db` ya 
 
 ## Variables de entorno
 
-Ninguna es obligatoria para desarrollo local — todas tienen un valor de respaldo en `application.properties` — pero **en producción deben sobrescribirse todas**, especialmente `JWT_SECRET`.
+Todas tienen un valor de respaldo en `application.properties` salvo `JWT_SECRET`, que es **obligatoria también en desarrollo local** (ponla en `.env`, ver `.env.example`): sin ella la app no arranca, para no firmar tokens con una clave conocida. En producción deben sobrescribirse todas.
 
 Para desarrollo local, la forma más simple de setearlas (en particular las de correo, que si no están el envío de recuperación de contraseña falla silenciosamente) es un archivo `.env` en esta carpeta:
 
@@ -115,7 +115,7 @@ cp .env.example .env
 | `DB_URL` | URL JDBC de PostgreSQL | `jdbc:postgresql://127.0.0.1:5432/huertohogar_db` |
 | `DB_USERNAME` | Usuario de la BD | `postgres` |
 | `DB_PASSWORD` | Contraseña de la BD | *(sin default, obligatoria)* |
-| `JWT_SECRET` | Clave de firma HS256 (mín. 32 caracteres) | clave de desarrollo, **no usar en producción** |
+| `JWT_SECRET` | Clave de firma HS256 (mín. 32 caracteres) | **ninguno: obligatoria** |
 | `JWT_EXPIRATION_MS` | Vigencia del token en ms | `28800000` (8 horas) |
 | `CORS_ORIGINS` | Orígenes autorizados a llamar la API, separados por coma | `http://localhost:5173` |
 | `ADMIN_EMAIL` | Email que obtiene rol `ADMIN` al registrarse (solo una vez, el email es único) | `admin@huertohogar.cl` |
