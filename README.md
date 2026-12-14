@@ -22,6 +22,8 @@
   <a href="https://github.com/Cristofer-SanMartin-Dev/Huertos-Hogar/actions/workflows/frontend-ci.yml"><img alt="Frontend CI" src="https://github.com/Cristofer-SanMartin-Dev/Huertos-Hogar/actions/workflows/frontend-ci.yml/badge.svg" /></a>
 </p>
 
+> **In English:** HuertoHogar is a full-stack e-commerce app for fresh farm products: a Spring Boot 3.5 / Java 21 REST API (JWT auth, role-based access, server-side price and stock validation, PostgreSQL) and a React 18 SPA that consumes it. It ships with 96 automated tests (JUnit 5, Mockito, MockMvc, Vitest, React Testing Library) running in GitHub Actions on every push, and is deployed on Render and Vercel.
+
 **Demo en vivo:** [huertos-hogar.vercel.app](https://huertos-hogar.vercel.app) — API en [huertohogar-backend.onrender.com](https://huertohogar-backend.onrender.com/swagger-ui/index.html)
 
 > El backend está en el plan free de Render: si nadie lo usó en los últimos 15 minutos, la primera carga puede tardar ~50 segundos en "despertar".
@@ -215,6 +217,10 @@ Cada regla se aplica en el servidor (Spring Security + comprobaciones en `AuthSe
 ```
 huerto-hogar-backend/   API REST — controller / service / repository / model / dto / security
 huerto-hogar-react/     SPA — pages / components / context / services
+docs/screenshots/       capturas usadas en este README
+docs/academico/         ERS, documento de cobertura de pruebas y presentación del ramo
+legacy/                 primera versión estática (HTML/CSS/JS), solo como registro histórico
+.github/workflows/      CI de backend y frontend (se ejecuta en cada push)
 ```
 
 ## Documentación de cada módulo
