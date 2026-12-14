@@ -1,2 +1,10 @@
-# Configuración local de Claude Code (permisos específicos de esta máquina)
-.claude/settings.local.json
+# Configuración local del editor y de herramientas (específica de cada máquina)
+.claude/
+.vscode/
+.idea/
+
+# Variables de entorno reales (los .env.example sí se versionan)
+.env
+
+# Archivos comprimidos: el código va en las carpetas, no en zips
+*.zip
